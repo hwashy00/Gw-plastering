@@ -94,6 +94,7 @@ nav a:hover,nav a:focus-visible{opacity:1;color:var(--gold-bright)}
 
 /* hero */
 .hero{position:relative;height:min(100svh,760px);min-height:560px;overflow:hidden}
+.hero-photo{position:absolute;inset:0;background:#0d0c0a}.hero-photo img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:60% 35%}.hero-photo::before{content:"";position:absolute;inset:0 0 auto 0;height:28%;z-index:2;pointer-events:none;background:linear-gradient(to bottom,rgba(13,12,10,.55),transparent)}.hero-photo::after{content:"";position:absolute;inset:0;z-index:3;pointer-events:none;background:linear-gradient(to top,rgba(13,12,10,.96) 0%,rgba(13,12,10,.78) 35%,rgba(13,12,10,.42) 65%,rgba(13,12,10,.18) 100%)}.hero-copy h1,.hero-copy p,.hero-copy .drag-hint{text-shadow:0 2px 18px rgba(0,0,0,.65)}@media(max-width:720px){.hero-photo img{object-position:62% 30%}.hero-photo::after{background:linear-gradient(to top,rgba(13,12,10,.97) 0%,rgba(13,12,10,.85) 45%,rgba(13,12,10,.55) 75%,rgba(13,12,10,.3) 100%)}}
 .hero .ba{position:absolute;inset:0;border:none;border-radius:0;aspect-ratio:auto!important}
 .hero .ba-label{display:none}
 .hero .ba-tag{top:max(92px,12%)}
@@ -576,6 +577,7 @@ body{padding-bottom:64px}
   ],
   "url": "https://gwplastering.co.uk/"
 }</script><!--/email_off-->
+<link as="image" fetchpriority="high" href="/hero-k-rend-white-house-devon.jpg" rel="preload"/>
 </head>
 <body>
 <div aria-hidden="true" id="intro">
@@ -608,13 +610,8 @@ body{padding-bottom:64px}
 </header>
 <!-- HERO -->
 <div class="hero" id="top">
-<div class="ba hero-ba" style="aspect-ratio:auto">
-<img alt="After — garden room freshly skimmed" class="ba-after" decoding="async" fetchpriority="high" height="1200" src="/after-garden-room-freshly-skimmed.jpg" width="1600"/>
-<div class="ba-before-wrap"><img alt="Before — garden room boarded out" height="1600" src="/before-garden-room-boarded-out.jpg" width="1200"/></div>
-<div aria-hidden="true" class="ba-line"></div>
-<div aria-hidden="true" class="ba-knob">&lt;&gt;</div>
-<span class="ba-tag l">Before</span><span class="ba-tag r">After</span>
-<input aria-label="Drag to compare before and after plastering" class="ba-range" max="100" min="0" step="0.1" type="range" value="50"/>
+<div class="hero-photo">
+<img alt="White K-Rend silicone render on a bungalow in Devon, finished by GW Plastering &amp; Rendering" decoding="async" fetchpriority="high" height="1540" src="/hero-k-rend-white-house-devon.jpg" width="2398"/>
 </div>
 <div class="hero-copy">
 <h1><span class="h1-sub">Plasterer in Exeter &amp; Devon</span> <span class="gold-text">Walls like glass.</span></h1>
@@ -623,7 +620,7 @@ body{padding-bottom:64px}
 <a class="btn" href="https://wa.me/447557355420"><svg fill="currentColor" viewbox="0 0 24 24"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm5.4 14.1c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .2-3.4-.7-2.9-1.2-4.7-4.1-4.9-4.3-.1-.2-1.1-1.5-1.1-2.9s.7-2 1-2.3c.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.8 2c.1.2.1.4 0 .6l-.4.6-.5.5c-.2.2-.3.4-.1.7.2.3.8 1.4 1.8 2.2 1.3 1.1 2.3 1.5 2.6 1.6.3.1.5.1.7-.1l1-1.2c.2-.3.4-.2.7-.1l1.9.9c.3.1.5.2.5.3.1.1.1.6-.1 1.2Z"></path></svg> WhatsApp a free quote</a>
 <a class="btn ghost" href="#work">See the work</a>
 </div>
-<div class="drag-hint">← Drag the wall. This is a real job →</div>
+<div class="drag-hint">Recent job: K-Rend silicone render, Devon</div>
 </div>
 </div>
 <!-- SERVICES -->
