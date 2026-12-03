@@ -1,23 +1,34 @@
-/* GW Plastering — cookie consent + analytics gate
-   Google Analytics only loads if the visitor clicks "Accept".
-   Replace G-XXXXXXXXXX below with your real GA4 Measurement ID. */
+/* GW Plastering: cookie consent + Google tag (Consent Mode v2).
+   The Google tag always loads, but with all storage DENIED by default, so no
+   cookies are set until the visitor clicks "Accept". While denied, Google only
+   receives cookie-free pings, which lets Google Ads count and model enquiries
+   from ads. Clicking "Accept" switches cookies on. */
 (function () {
   var GA_ID = "G-7J9VB1GTZK";
+  var ADS_ID = "AW-18529385412";
   var KEY = "gwCookieConsent";
 
-  function loadGA() {
-    if (!GA_ID || GA_ID.indexOf("XXXX") !== -1 || window.__gaLoaded) return;
-    window.__gaLoaded = true;
-    var s = document.createElement("script");
-    s.async = true;
-    s.src = "https://www.googletagmanager.com/gtag/js?id=" + GA_ID;
-    document.head.appendChild(s);
-    window.dataLayer = window.dataLayer || [];
-    window.gtag = function () { dataLayer.push(arguments); };
-    gtag("js", new Date());
-    gtag("config", GA_ID);
-    gtag("config", "AW-18529385412"); // Google Ads
-  }
+  var choice = null;
+  try { choice = localStorage.getItem(KEY); } catch (e) {}
+
+  window.dataLayer = window.dataLayer || [];
+  window.gtag = function () { dataLayer.push(arguments); };
+  var DENIED = { ad_storage: "denied", analytics_storage: "denied", ad_user_data: "denied", ad_personalization: "denied" };
+  var GRANTED = { ad_storage: "granted", analytics_storage: "granted", ad_user_data: "granted", ad_personalization: "granted" };
+  DENIED.wait_for_update = 500;
+  gtag("consent", "default", DENIED);
+  gtag("set", "ads_data_redaction", true);
+  gtag("set", "url_passthrough", true);
+  if (choice === "accepted") gtag("consent", "update", GRANTED);
+  gtag("js", new Date());
+  gtag("config", GA_ID);
+  gtag("config", ADS_ID);
+  var s = document.createElement("script");
+  s.async = true;
+  s.src = "https://www.googletagmanager.com/gtag/js?id=" + GA_ID;
+  document.head.appendChild(s);
+
+  function grant() { gtag("consent", "update", GRANTED); }
 
   function injectStyles() {
     var css =
@@ -59,7 +70,7 @@
     bar.querySelector(".gw-cc-accept").addEventListener("click", function () {
       try { localStorage.setItem(KEY, "accepted"); } catch (e) {}
       bar.remove();
-      loadGA();
+      grant();
     });
     bar.querySelector(".gw-cc-decline").addEventListener("click", function () {
       try { localStorage.setItem(KEY, "declined"); } catch (e) {}
@@ -68,7 +79,7 @@
   }
 
   /* Lead tracking: every tap on a call or WhatsApp link is sent to GA4
-     as "call_click" / "whatsapp_click" (only once the visitor has accepted).
+     as "call_click" / "whatsapp_click" / "email_click" (cookie-free unless accepted).
      Mark both as Key events in GA4, then import them into Google Ads. */
   document.addEventListener("click", function (e) {
     var a = e.target.closest ? e.target.closest("a[href]") : null;
@@ -83,12 +94,7 @@
     gtag("event", "conversion", { send_to: "AW-18529385412/NZLsCM37lqcdEMT3v4NF", value: 1.0, currency: "GBP", transport_type: "beacon" });
   }, true);
 
-  var choice = null;
-  try { choice = localStorage.getItem(KEY); } catch (e) {}
-
-  if (choice === "accepted") {
-    loadGA();
-  } else if (choice !== "declined") {
+  if (choice !== "accepted" && choice !== "declined") {
     if (document.readyState === "loading") {
       document.addEventListener("DOMContentLoaded", showBanner);
     } else {
