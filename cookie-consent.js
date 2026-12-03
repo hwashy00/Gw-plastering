@@ -47,7 +47,7 @@
     bar.setAttribute("role", "dialog");
     bar.setAttribute("aria-label", "Cookie notice");
     bar.innerHTML =
-      "<p>We use cookies to see how visitors use the site (Google Analytics). " +
+      "<p>We use cookies to see how visitors use the site and whether our ads work (Google Analytics and Google Ads). " +
       "Nothing is set unless you accept. <a href=\"/privacy\">Privacy &amp; cookies</a></p>" +
       "<div class=\"gw-cc-btns\">" +
       "<button class=\"gw-cc-decline\" type=\"button\">Decline</button>" +
