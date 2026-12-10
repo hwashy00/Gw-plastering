@@ -172,7 +172,7 @@ section{padding:100px 28px}
 
 /* scroll story */
 .story-stage{position:sticky;top:0;height:100svh;overflow:hidden;background:var(--ink)}
-.story-stage img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity .7s ease}
+.story-stage img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center 40%;opacity:0;transition:opacity .7s ease}
 .story-stage img.active{opacity:1}
 .story-stage::after{content:"";position:absolute;inset:auto 0 0 0;height:55%;background:linear-gradient(to top, rgba(13,12,10,.88), transparent);pointer-events:none}
 .story-kicker{position:absolute;top:max(80px,9%);left:0;right:0;text-align:center;z-index:2;font-size:.72rem;text-transform:uppercase;letter-spacing:.3em}
@@ -727,31 +727,47 @@ body{padding-bottom:64px}
 <!-- SCROLL STORY -->
 <section id="story" style="padding:0">
 <div class="story-stage">
-<img alt="Semi-detached house on scaffolding with the old render stripped back to brick" class="active" data-stage="0" decoding="async" height="825" loading="lazy" src="/house-with-tired-old-render.jpg" width="1100"/>
-<img alt="The same house with the render base coat on" data-stage="1" decoding="async" height="825" loading="lazy" src="/loft-landing-with-glass-wall-and-oak-stairs.jpg" width="1100"/>
-<img alt="The same house finished in smooth grey render, scaffold down" data-stage="2" decoding="async" height="825" loading="lazy" src="/freshly-rendered-chimney-stack.jpg" width="1100"/>
+<img alt="Brick house with scaffolding up, before rendering" class="active" data-stage="0" decoding="async" height="1600" loading="lazy" src="/render-transformation-before-brick-devon.jpg" width="1200"/>
+<img alt="Windows, doors and ground masked and protected, brickwork prepared for render" data-stage="1" decoding="async" height="1448" loading="lazy" src="/render-transformation-masked-and-protected-devon.jpg" width="1086"/>
+<img alt="Reinforced base coat with fibreglass mesh applied across the brickwork" data-stage="2" decoding="async" height="1200" loading="lazy" src="/render-transformation-reinforced-base-coat-devon.jpg" width="1600"/>
+<img alt="Float coat built out and levelled ready for the finish" data-stage="3" decoding="async" height="1200" loading="lazy" src="/render-transformation-reinforced-base-coat-devon.jpg" width="1600"/>
+<img alt="House finished in a coloured textured silicone render" data-stage="4" decoding="async" height="1600" loading="lazy" src="/render-transformation-finished-silicone-render-devon.jpg" width="1200"/>
 <div class="story-kicker">One house, start to finish, <b>keep scrolling</b></div>
 </div>
 <div class="story-steps">
 <div class="step" data-step="0">
 <div class="step-card">
-<span class="n">STAGE 1</span>
-<h3>Stripped back to brick</h3>
-<p>The old render had failed, so all of it came off. Brickwork checked and prepped before anything new goes on.</p>
+<span class="n">BEFORE</span>
+<h3>Bare brick</h3>
+<p>The customer wanted the exposed brickwork gone and the whole house finished in a coloured silicone render.</p>
 </div>
 </div>
 <div class="step" data-step="1">
 <div class="step-card">
-<span class="n">STAGE 2</span>
-<h3>Base coat on</h3>
-<p>Base coats built up flat and true, ready for a finish that has to put up with Devon weather.</p>
+<span class="n">STAGE 1</span>
+<h3>Preparation &amp; protection</h3>
+<p>Windows, doors, sills and the ground around the house all masked and protected so nothing gets marked. Then the brickwork is prepared for the new render system.</p>
 </div>
 </div>
 <div class="step" data-step="2">
 <div class="step-card">
+<span class="n">STAGE 2</span>
+<h3>Reinforced base coat</h3>
+<p>A base coat goes over the brick with fibreglass mesh bedded right through it. The mesh adds strength and cuts down the risk of the render cracking later.</p>
+</div>
+</div>
+<div class="step" data-step="3">
+<div class="step-card">
 <span class="n">STAGE 3</span>
-<h3>Finished &amp; weatherproof</h3>
-<p>Top coat on, scaffold down. Same house, protected for years to come.</p>
+<h3>Float coat</h3>
+<p>A second coat builds the wall out and levels it, so the finish goes onto a flat, even surface.</p>
+</div>
+</div>
+<div class="step" data-step="4">
+<div class="step-card">
+<span class="n">STAGE 4</span>
+<h3>Primer &amp; silicone finish</h3>
+<p>Once the base coats have cured, a primer goes on, then the coloured silicone render as a textured top coat. It sheds water and never needs painting.</p>
 </div>
 </div>
 </div>
